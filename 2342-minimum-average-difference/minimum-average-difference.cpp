@@ -18,6 +18,10 @@ public:
 
             long long diff = abs(preSum - suffixSum);
 
+            if(diff == 0){
+                return i;
+            }
+
             if(diff < mini){
                 mini = diff;
                 ans =i;
