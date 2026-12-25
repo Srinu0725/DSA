@@ -1,19 +1,69 @@
+
 class Solution {
 public:
-    int flipLights(int n, int presses) {
-        if (presses == 0) return 1;
+    set<vector<int>> st;
+    set<pair<vector<int>, int>> vis;
 
-        if (n == 1) return 2;
+    void dfs(vector<int>& bulbs, int presses) {
 
-        if (n == 2) {
-            if (presses == 1) return 3;
-            return 4;
+        if (vis.count({bulbs, presses})) return;
+
+        vis.insert({bulbs, presses});
+
+        if (presses == 0) {
+            st.insert(bulbs);
+            return;
         }
 
-        if (presses == 1) return 4;
+        int n = bulbs.size();
 
-        if (presses == 2) return 7;
+        for (int i = 0; i < n; i++)
+            bulbs[i] ^= 1;
 
-        return 8;
+        dfs(bulbs, presses - 1);
+
+        for (int i = 0; i < n; i++)
+            bulbs[i] ^= 1;
+
+
+        for (int i = 1; i < n; i += 2)
+            bulbs[i] ^= 1;
+
+        dfs(bulbs, presses - 1);
+
+        for (int i = 1; i < n; i += 2)
+            bulbs[i] ^= 1;
+
+
+        for (int i = 0; i < n; i += 2)
+            bulbs[i] ^= 1;
+
+        dfs(bulbs, presses - 1);
+
+        for (int i = 0; i < n; i += 2)
+            bulbs[i] ^= 1;
+
+
+        for (int i = 0; i < n; i += 3)
+            bulbs[i] ^= 1;
+
+        dfs(bulbs, presses - 1);
+
+        for (int i = 0; i < n; i += 3)
+            bulbs[i] ^= 1;
+    }
+
+    int flipLights(int n, int presses) {
+
+        n = min(n, 3);
+
+        st.clear();
+        vis.clear();
+
+        vector<int> initial(n, 1);
+
+        dfs(initial, presses);
+
+        return st.size();
     }
 };
